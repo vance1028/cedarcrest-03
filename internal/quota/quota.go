@@ -112,7 +112,7 @@ func (m *Manager) Reserve(id, product, customerID string, tier Tier, qty int64) 
 		r.Status = StatusAllocated
 	} else {
 		r.Status = StatusWaitlisted
-		m.waitlist = append([]*Reservation{r}, m.waitlist...)
+		m.waitlist = append(m.waitlist, r)
 	}
 	m.reserve[id] = r
 	return r, nil
